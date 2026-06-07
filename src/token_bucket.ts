@@ -34,37 +34,27 @@ export default class TokenBucket extends Algorithm {
 
     const ip = this.getClientKey(req);
     await this.refill(ip);
-    const stored = await this.cacheClient.getByKey(ip);
-    const tokens = stored !== null ? Number(stored) : 0;
-    if (tokens <= 0) {
-      return false;
-    }
-    await this.cacheClient.setByKey(ip, (tokens - 1).toString());
-    return true;
+    const newCount = await this.cacheClient.increment(ip);
+    return newCount <= this.limit;
   }
 
   private async refill(ip: string): Promise<void> {
-    // we refill the bucket every second
-    // so we check for the difference between the currentTime and the last time we refilled the bucket, if the difference is greater than 1 second, we refill the bucket with the number of tokens that we should have added in that time
+    // we refill the bucket every (limit / fillRate) seconds
+    // so we check for the difference between the currentTime and the last time we refilled the bucket,
+    // and if the difference is greater than that window, we reset the consumed count to 0
     const now = Date.now();
-    const tokensStr = await this.cacheClient.getByKey(ip);
-    const timeStampStr = await this.cacheClient.getByKey(`${ip}:timestamp`);
+    const lastRefill = await this.cacheClient.get(`${ip}:refill`);
 
-    let tokens = tokensStr !== null ? Number(tokensStr) : 0;
-    const timeStamp = timeStampStr !== null ? Number(timeStampStr) : 0;
-
-    if (timeStamp === 0) {
-      tokens = this.limit;
-    } else {
-      const elapsedSeconds = (now - timeStamp) / 1000;
-      if (elapsedSeconds >= 1) {
-        const refillAmount = Math.floor(this.fillRate * elapsedSeconds);
-        tokens = Math.min(this.limit, tokens + refillAmount);
-      }
+    if (lastRefill === null) {
+      await this.cacheClient.set(`${ip}:refill`, now);
+      return;
     }
 
-    await this.cacheClient.setByKey(ip, tokens.toString());
-    await this.cacheClient.setByKey(`${ip}:timestamp`, now.toString());
+    const windowMs = (this.limit / this.fillRate) * 1000;
+    if (now - lastRefill >= windowMs) {
+      await this.cacheClient.set(ip, 0);
+      await this.cacheClient.set(`${ip}:refill`, now);
+    }
   }
 
   private getClientKey(req: Request): string {

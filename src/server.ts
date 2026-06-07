@@ -1,11 +1,11 @@
 import express from 'express';
-import redis from './redis_client.js';
+import { RedisClient, redisInstance } from './redis_client.js';
 import CacheClient from './cache_client.js';
 import createRateLimiter from './middleware/rate_limiter.js';
 
 const app = express();
 
-const cacheClient = new CacheClient(redis);
+const cacheClient = new RedisClient(redisInstance);
 
 app.use('/api', createRateLimiter({
   limit: 100,

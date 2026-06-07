@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import { Redis, type RedisOptions } from 'ioredis';
+import CacheClient from './cache_client.js';
 
 const options: RedisOptions = {
   host: process.env['REDIS_HOST'] || 'localhost',
@@ -11,6 +12,20 @@ if (process.env['REDIS_PASSWORD']) {
   options.password = process.env['REDIS_PASSWORD'];
 }
 
-const redis = new Redis(options);
+export const redisInstance = new Redis(options);
 
-export default redis;
+export class RedisClient implements CacheClient {
+
+  constructor(private redisInstance: any) { }
+  async get(key: string): Promise<number | null> {
+    return this.redisInstance.get(key);
+  }
+  async set(key: string, value: number): Promise<void> {
+    return await this.redisInstance.set(key, value);
+  }
+  async increment(key: string): Promise<number> {
+    return await this.redisInstance.incr(key);
+
+  }
+}
+
