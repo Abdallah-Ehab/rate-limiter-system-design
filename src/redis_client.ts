@@ -27,5 +27,15 @@ export class RedisClient implements CacheClient {
     return await this.redisInstance.incr(key);
 
   }
+
+  async eval(script: string, keys: [string], argv: [string]){
+    redisInstance.eval(
+      script,
+      1,
+      keys[0],
+      ...argv
+
+    )
+  } 
 }
 
