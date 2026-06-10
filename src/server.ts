@@ -1,11 +1,12 @@
+import 'dotenv/config';
 import express from 'express';
 import { RedisClient, redisInstance } from './redis_client.js';
-import CacheClient from './cache_client.js';
+import type CacheClient from './cache_client.js';
 import createRateLimiter from './middleware/rate_limiter.js';
 
 const app = express();
 
-const cacheClient = new RedisClient(redisInstance);
+const cacheClient: CacheClient = new RedisClient(redisInstance);
 
 app.use('/api', createRateLimiter({
   limit: 100,
