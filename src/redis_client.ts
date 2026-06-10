@@ -1,6 +1,5 @@
-import 'dotenv/config';
 import { Redis, type RedisOptions } from 'ioredis';
-import CacheClient from './cache_client.js';
+import type CacheClient from './cache_client.js';
 
 const options: RedisOptions = {
   host: process.env['REDIS_HOST'] || 'localhost',
@@ -17,25 +16,25 @@ export const redisInstance = new Redis(options);
 export class RedisClient implements CacheClient {
 
   constructor(private redisInstance: any) { }
-  async get(key: string): Promise<number | null> {
+
+  async get(key: string): Promise<string | null> {
     return this.redisInstance.get(key);
   }
-  async set(key: string, value: number): Promise<void> {
+
+  async set(key: string, value: string | number): Promise<void> {
     return await this.redisInstance.set(key, value);
   }
+
   async increment(key: string): Promise<number> {
     return await this.redisInstance.incr(key);
-
   }
 
-  async eval(script: string, keys: [string], argv: [string]){
-    redisInstance.eval(
+  async eval(script: string, keys: string[], argv: string[]) {
+    return this.redisInstance.eval(
       script,
-      1,
-      keys[0],
+      keys.length,
+      ...keys,
       ...argv
-
-    )
-  } 
+    );
+  }
 }
-
