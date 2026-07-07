@@ -3,17 +3,11 @@ import { RedisClient } from './redis_client.js';
 import slidingWindowLogLua from './lua/sliding-window-log.js';
 
 export default class SlidingWindowLogLua extends Algorithm {
-  private limit: number;
   private windowMs: number;
 
   constructor(cacheClient: RedisClient, limit: number, windowMs: number) {
-    super(cacheClient);
-    this.limit = limit;
+    super(cacheClient, limit);
     this.windowMs = windowMs;
-  }
-
-  public getLimit(): number {
-    return this.limit;
   }
 
   public async execute(key: string): Promise<boolean> {

@@ -2,17 +2,11 @@ import Algorithm from './algorithm.js';
 import type CacheClient from './cache_client.js';
 
 export default class TokenBucket extends Algorithm {
-  private limit: number;
   private fillRate: number;
 
   constructor(cacheClient: CacheClient, limit: number, fillRate: number) {
-    super(cacheClient);
-    this.limit = limit;
+    super(cacheClient, limit);
     this.fillRate = fillRate;
-  }
-
-  public getLimit(): number {
-    return this.limit;
   }
 
   public async execute(key: string): Promise<boolean> {

@@ -5,8 +5,8 @@ import windowFixedCountLua from "./lua/window-fixed-count.js";
 
 export class WindowFixedCount extends Algorithm {
 
-    constructor(cacheClient: CacheClient, private limit: number, private timeWindow: number) {
-        super(cacheClient);
+    constructor(cacheClient: CacheClient, limit: number, private timeWindow: number) {
+        super(cacheClient, limit);
     }
 
     public override async execute(key: string): Promise<boolean> {
@@ -28,16 +28,12 @@ export class WindowFixedCount extends Algorithm {
         }
         return true;
     }
-
-    public override getLimit(): number {
-        return this.limit;
-    }
 }
 
 export class WindowFixedCountLua extends Algorithm {
 
-    constructor(cacheClient: RedisClient, private limit: number, private timeWindow: number) {
-        super(cacheClient);
+    constructor(cacheClient: RedisClient, limit: number, private timeWindow: number) {
+        super(cacheClient, limit);
     }
 
     public override async execute(key: string): Promise<boolean> {
@@ -50,9 +46,5 @@ export class WindowFixedCountLua extends Algorithm {
         );
 
         return result === 1;
-    }
-
-    public override getLimit(): number {
-        return this.limit;
     }
 }

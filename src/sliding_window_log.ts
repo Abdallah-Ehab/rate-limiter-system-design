@@ -2,17 +2,11 @@ import Algorithm from './algorithm.js';
 import type CacheClient from './cache_client.js';
 
 export default class SlidingWindowLog extends Algorithm {
-  private limit: number;
   private windowMs: number;
 
   constructor(cacheClient: CacheClient, limit: number, windowMs: number) {
-    super(cacheClient);
-    this.limit = limit;
+    super(cacheClient, limit);
     this.windowMs = windowMs;
-  }
-
-  public getLimit(): number {
-    return this.limit;
   }
 
   public async execute(key: string): Promise<boolean> {
