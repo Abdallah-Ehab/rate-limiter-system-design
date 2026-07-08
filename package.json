@@ -1,5 +1,5 @@
 {
-  "name": "rate_limiter",
+  "name": "ae-rate-limiter",
   "version": "1.0.0",
   "description": "A flexible, pluggable rate-limiting library supporting token bucket, fixed window, and sliding window algorithms with Redis or in-memory backends",
   "type": "module",
@@ -34,18 +34,20 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/abdallahehab/rate_limiter.git"
+    "url": "git+https://github.com/Abdallah-Ehab/rate_limiter.git"
   },
   "bugs": {
-    "url": "https://github.com/abdallahehab/rate_limiter/issues"
+    "url": "https://github.com/Abdallah-Ehab/rate_limiter/issues"
   },
-  "homepage": "https://github.com/abdallahehab/rate_limiter#readme",
-  "author": "",
+  "homepage": "https://github.com/Abdallah-Ehab/rate_limiter#readme",
+  "author": "Abdallah Ehab",
   "license": "MIT",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
-    "express": "^4.21.1",
-    "ioredis": "^5.4.1",
-    "zod": "^3.23.8"
+    "ioredis": "^5.4.1"
   },
   "peerDependencies": {
     "express": "^4 || ^5"
