@@ -1,6 +1,6 @@
 {
   "name": "ae-rate-limiter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A flexible, pluggable rate-limiting library supporting token bucket, fixed window, and sliding window algorithms with Redis or in-memory backends",
   "type": "module",
   "main": "dist/index.js",
